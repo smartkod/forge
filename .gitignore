@@ -5,3 +5,7 @@ venv/
 env/
 .env
 node_modules/
+*.docx
+*.ps1
+requirements-old.txt
+~$*
