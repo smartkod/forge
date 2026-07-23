@@ -1,12 +1,14 @@
 ﻿from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+# ÖNCE app oluşturulmalı!
 app = FastAPI(
     title="Forge API",
     version="1.0.0",
     description="AI Native Development Platform"
 )
 
+# Middleware'leri ekle
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -15,6 +17,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# SONRA endpoint'leri tanımla
 @app.get("/")
 async def root():
     return {
@@ -26,6 +29,10 @@ async def root():
 @app.get("/health")
 async def health_check():
     return {"status": "healthy", "app": "Forge"}
+
+@app.get("/api/hello")
+async def say_hello(name: str = "World"):
+    return {"message": f"Hello, {name}!"}
 
 if __name__ == "__main__":
     import uvicorn
